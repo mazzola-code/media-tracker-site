@@ -336,6 +336,17 @@ Returns:
 
     return search(state)
 
+def error_message(message: str):
+    """
+    Creates a noticeable error message for the user.
+
+    Args:
+        message (str): The error message to display.
+
+    Returns:
+        Paragraph: A paragraph displaying the error message.
+    """
+    return Paragraph("ERROR: " + message)
 
 
 @route
@@ -388,8 +399,8 @@ Returns:
             TextBox("media_year", placeholder=year_error)
         ])
 
-        if date_error != "":
-            media_fields.append(Paragraph(date_error))
+    if date_error != "":
+        media_fields.append(error_message(date_error))
 
     return Page(state, [
         Header("Add / Remove Media"),
@@ -1120,5 +1131,6 @@ assert_equal(test_state.data.watch_time, 120)
 
 
 start_server(initial_state)
+
 
 
